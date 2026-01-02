@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>File Server - {{.Dir}}</title>
+    <meta charset="utf-8">
+    <style>
+        body { font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; max-width: 800px; margin: 50px auto; }
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+        .metrics { background: #f8f9fa; padding: 15px; border-radius: 8px; font-size: 14px; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #eee; }
+        th { background: #f8f9fa; font-weight: 600; }
+        .download { color: #007bff; text-decoration: none; font-weight: 500; }
+        .download:hover { text-decoration: underline; }
+        .upload-form { background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        input[type=file] { width: 100%; padding: 12px; border: 2px dashed #e9ecef; border-radius: 8px; }
+        button { background: #28a745; color: white; padding: 12px 24px; border: none; border-radius: 8px; cursor: pointer; font-size: 16px; }
+        button:hover { background: #218838; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>📁 File Server</h1>
+        <div class="metrics">
+            Uploads: {{.Uploads}} | Downloads: {{.Downloads}}
+        </div>
+    </div>
+
+    <div class="upload-form">
+        <h2>Upload File (Max 10MB)</h2>
+        <form action="/files" method="post" enctype="multipart/form-data">
+            <input type="file" name="file" required>
+            <br><br>
+            <button type="submit">Upload</button>
+        </form>
+    </div>
+
+    <h2>Files ({{len .Files}})</h2>
+    <table>
+        <thead>
+            <tr><th>Name</th><th>Size</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+            {{range .Files}}
+            <tr>
+                <td>{{.Name}}</td>
+                <td>{{.Size}}</td>
+                <td>
+                    <a href="/files/{{.Name}}" class="download">📥 Download</a> |
+                    <a href="/files/{{.Name}}?delete=1" onclick="return confirm('Delete {{.Name}}?')" class="download" style="color: #dc3545;">🗑️ Delete</a>
+                </td>
+            </tr>
+            {{else}}
+            <tr><td colspan="3">No files yet. Upload one!</td></tr>
+            {{end}}
+        </tbody>
+    </table>
+</body>
+</html>
